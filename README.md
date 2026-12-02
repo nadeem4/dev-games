@@ -1,4 +1,4 @@
-# NK Arcade
+# Dev Games
 
 Small one-thumb 9:16 browser games, built with [OpenGame](https://github.com/nexu-io/opengame). Plain code: no images to generate, no audio files, no API keys.
 
