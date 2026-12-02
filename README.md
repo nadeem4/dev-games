@@ -8,6 +8,7 @@ Small one-thumb 9:16 browser games, built with [OpenGame](https://github.com/nex
 |---|---|
 | [Deploy Day](games/deploy-day/README.md) | Catch 20 commits, dodge the bugs, ship to prod |
 | [Call Stack](games/call-stack/README.md) | Drop 12 stack frames, keep only the overlap |
+| [Rate Limit](games/rate-limit/README.md) | Send 50 requests through a token bucket without a `429` |
 
 ## Run
 
