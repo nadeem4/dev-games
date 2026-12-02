@@ -1,11 +1,30 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>Deploy Day</title><link rel="stylesheet" href="./style.css"></head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dev Games</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#0b1020;color:#f4f6fb;font:500 16px/1.5 system-ui,-apple-system,sans-serif;padding:clamp(20px,5vw,56px)}
+h1{margin:0;font-size:clamp(30px,6vw,48px);line-height:1.1}
+header p{margin:8px 0 32px;color:#b9c1dd;max-width:52ch}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+a{display:block;color:inherit;text-decoration:none;background:#141c36;border:1px solid #232d52;border-radius:16px;overflow:hidden;transition:transform .15s,border-color .15s}
+a:hover,a:focus-visible{transform:translateY(-4px);border-color:#3ddc84;outline:none}
+img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover}
+h2{margin:14px 16px 2px;font-size:20px}
+a p{margin:0 16px 16px;color:#b9c1dd;font-size:14px}
+@media (prefers-reduced-motion:reduce){a{transition:none}}
+</style></head>
 <body>
-<canvas id="game" aria-label="Game playfield"></canvas>
-<p id="hud" aria-live="polite"></p>
-<button id="mute" type="button" aria-label="Sound">snd</button>
-<section id="card"><h1 id="card-title"></h1><p id="card-sub"></p><button id="start" type="button"></button></section>
-<script type="module" src="./client.js"></script>
+<header>
+<h1>Dev Games</h1>
+<p>Small one-thumb browser games. Each one is plain code: no images, no audio files, nothing to install.</p>
+</header>
+<main><ul>
+<li><a href="./games/deploy-day/">
+<img src="./games/deploy-day/cover.png" alt="Deploy Day: a rocket between lanes of green commits and red bugs" width="720" height="1280">
+<h2>Deploy Day</h2>
+<p>Catch 20 commits. Dodge the bugs. Ship to prod.</p>
+</a></li>
+</ul></main>
 </body></html>
