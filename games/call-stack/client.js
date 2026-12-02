@@ -37,7 +37,7 @@ addEventListener('keydown', e => {
 });
 canvas.addEventListener('pointerdown', tap);
 ui.card.addEventListener('click', tap);
-ui.mute.addEventListener('click', () => { audio.muted = !audio.muted; ui.mute.textContent = audio.muted ? 'off' : 'snd'; });
+ui.mute.addEventListener('click', () => { audio.muted = !audio.muted; ui.mute.setAttribute('aria-pressed', audio.muted); });
 
 const fx = { shake: 0, flash: 0, falling: [], rings: [] };
 const audio = { ctx: null, muted: false,
