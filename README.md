@@ -7,6 +7,7 @@ Small one-thumb 9:16 browser games, built with [OpenGame](https://github.com/nex
 | Game | What you do |
 |---|---|
 | [Deploy Day](games/deploy-day/README.md) | Catch 20 commits, dodge the bugs, ship to prod |
+| [Call Stack](games/call-stack/README.md) | Drop 12 stack frames, keep only the overlap |
 
 ## Run
 
@@ -22,13 +23,14 @@ Open the printed URL and pick a game from the menu.
 
 | Path | Holds |
 |---|---|
-| `index.html` | The menu: one card per game |
+| `index.html` | The menu: one row per game, and on wide screens a phone frame that plays the picked game |
+| `assets/fonts/` | The menu's heading font, self-hosted |
 | `games/<name>/` | One game: its page, rules, tests, cover and README |
 
 ## Add a game
 
 1. Put the game in `games/<name>/` with an `index.html` and a `cover.png` (720x1280).
-2. Add one `<li>` card for it in the root `index.html`.
+2. Add one `<li>` row for it in the `.games` list in the root `index.html`.
 3. Add one row to the Games table above.
 
 ## Test
