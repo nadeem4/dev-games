@@ -1,50 +1,38 @@
-# Deploy Day
+# NK Arcade
 
-A one-thumb 9:16 browser game built with [OpenGame](https://github.com/nexu-io/opengame).
+Small one-thumb 9:16 browser games, built with [OpenGame](https://github.com/nexu-io/opengame). Plain code: no images to generate, no audio files, no API keys.
 
-Steer the deploy rocket across three lanes. Catch 20 commits to ship to production. Three bug hits and the deploy fails. You have 75 seconds.
+## Games
 
-## Play
+| Game | What you do |
+|---|---|
+| [Deploy Day](games/deploy-day/README.md) | Catch 20 commits, dodge the bugs, ship to prod |
 
-The game is static files with ES modules, so it needs a local web server:
+## Run
+
+The site is static files, so it needs a local web server:
 
 ```
 npx serve .
 ```
 
-Open the printed URL.
+Open the printed URL and pick a game from the menu.
 
-| Input | Action |
+## Layout
+
+| Path | Holds |
 |---|---|
-| Left / Right arrow, or A / D | Change lane |
-| Tap or click left or right of the rocket | Change lane |
-| Enter or Space | Start, restart |
+| `index.html` | The menu: one card per game |
+| `games/<name>/` | One game: its page, rules, tests, cover and README |
 
-## Files
+## Add a game
 
-| File | Holds |
-|---|---|
-| `logic.js` | The rules. Deterministic: no `Math.random`, no clock. Runs in the browser and in OpenGame's simulator. |
-| `client.js` | Canvas drawing, input, Web Audio sound, and the `window.__omGame` hook OpenGame's playtest reads. |
-| `index.html`, `style.css` | The page, HUD and title card. |
-| `logic.test.mjs` | Rule tests. |
-
-No images, no audio files, no API keys.
+1. Put the game in `games/<name>/` with an `index.html` and a `cover.png` (720x1280).
+2. Add one `<li>` card for it in the root `index.html`.
+3. Add one row to the Games table above.
 
 ## Test
 
 ```
-node --test logic.test.mjs
+node --test
 ```
-
-## The three-player check
-
-OpenGame does not accept a game until three simulated players get the right result. For this game:
-
-| Player | Result |
-|---|---|
-| Skilled (`pilot` in `logic.js`) | Wins at tick 543, about 18 seconds |
-| Weak (switches lane on a blind rhythm) | Loses with 10 of 20 commits |
-| Idle (no input) | Loses at tick 648, under the 2,500 tick limit |
-
-Two rules make idle lose: bugs favour the rocket's lane, and commits never spawn in it.
