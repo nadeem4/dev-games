@@ -39,7 +39,7 @@ addEventListener('keydown', e => {
 });
 canvas.addEventListener('pointerdown', e => move(e.clientX * dpr < sx(state.players[state.selfId].x) ? -1 : 1));
 ui.card.addEventListener('click', begin);
-ui.mute.addEventListener('click', () => { audio.muted = !audio.muted; ui.mute.textContent = audio.muted ? 'off' : 'snd'; });
+ui.mute.addEventListener('click', () => { audio.muted = !audio.muted; ui.mute.setAttribute('aria-pressed', audio.muted); });
 
 const fx = { shake: 0, flash: 0, particles: [], popups: [] };
 function burst(x, z, color, n, speed) {
