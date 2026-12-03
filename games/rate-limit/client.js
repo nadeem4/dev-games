@@ -5,7 +5,7 @@ const perSecond = +(L.meta.tickRate / refillTicks).toFixed(2);
 const T = {
   title: 'Rate Limit',
   goal: `Serve all ${goal} requests.`,
-  how: ['Requests queue at the top. Tap or press Space to send one.', 'Each send costs one token. The bucket refills slowly, so wait for a whole token.', 'Send with no token and you get a 429. Three 429s, or 11 requests waiting, ends the run.'],
+  how: ['Requests queue at the top. Tap or press Space to send one.', 'Each send costs one token. The bucket refills slowly, so wait for a whole token.', 'Send with no token and you get a 429 (rejected). Three 429s, or 11 requests waiting, ends the run.'],
   start: 'Tap to start', again: 'Play again', best: 'Best',
   win: 'All requests served', banned: '429 Too Many Requests', timeout: '504 Gateway Timeout',
   lesson: {
@@ -21,7 +21,7 @@ const canvas = document.getElementById('game'), g = canvas.getContext('2d');
 const ui = { card: document.getElementById('card'), title: document.getElementById('card-title'), sub: document.getElementById('card-sub'), how: document.getElementById('card-how'), code: document.getElementById('card-code'), btn: document.getElementById('start'), hud: document.getElementById('hud'), mute: document.getElementById('mute') };
 const STORE = 'rate-limit-best';
 const ctx = { tick: 0, now: 0 };
-let state = L.setup(ctx, ['player-1']), running = false, lastEvent = 0;
+let state = L.setup(ctx, ['player-1']), running = false, lastEvent = 0, endedAt = 0;
 try { state.best = +localStorage.getItem(STORE) || 0; } catch {}
 
 let scale = 1, ox = 0, oy = 0, dpr = 1;
@@ -40,7 +40,7 @@ function send(action) {
 }
 function tap() {
   if (!running) { running = true; ui.card.hidden = true; audio.unlock(); }
-  else if (state.result) { send({ type: 'restart' }); lastEvent = 0; ui.card.hidden = true; }
+  else if (state.result) { if (performance.now() - endedAt < 1000) return; send({ type: 'restart' }); lastEvent = 0; ui.card.hidden = true; }
   else send({ type: 'send' });
 }
 addEventListener('keydown', e => {
@@ -65,11 +65,11 @@ const audio = { ctx: null, muted: false,
 function onEvent(e) {
   if (e.kind === 'arrive') audio.blip(220, 0.04, 'sine', 0.03);
   if (e.kind === 'ok') { fx.pops.push({ text: '200 OK', color: C.ok, life: 1 }); audio.blip(520 + 60 * Math.floor(state.credit / refillTicks), 0.1, 'triangle', 0.09); }
-  if (e.kind === 'limited') { fx.pops.push({ text: '429', color: C.warn, life: 1 }); fx.shake = 12; fx.flash = 1; audio.blip(150, 0.25, 'sawtooth', 0.09, -80); navigator.vibrate?.(60); }
+  if (e.kind === 'limited') { fx.pops.push({ text: '429 rejected', color: C.warn, life: 1.6, size: 0.9 }); fx.shake = 12; fx.flash = 1; audio.blip(150, 0.25, 'sawtooth', 0.09, -80); navigator.vibrate?.(60); }
   if (e.kind === 'timeout') { fx.shake = 16; fx.flash = 1; audio.blip(120, 0.5, 'sawtooth', 0.09, -70); }
   if (e.kind === 'win') audio.blip(880, 0.5, 'triangle', 0.09, 500);
   if (e.kind === 'win' || e.kind === 'banned' || e.kind === 'timeout') {
-    state.best = Math.max(state.best, state.served); try { localStorage.setItem(STORE, state.best); } catch {}
+    endedAt = performance.now(); state.best = Math.max(state.best, state.served); try { localStorage.setItem(STORE, state.best); } catch {}
     ui.title.textContent = T[e.kind]; ui.sub.textContent = `${T.lesson[e.kind]} ${state.served}/${goal} served. ${T.best} ${state.best}.`;
     ui.code.textContent = T.code; ui.code.hidden = false; ui.how.hidden = true; ui.btn.textContent = T.again; ui.card.hidden = false;
   }
@@ -118,8 +118,9 @@ function draw() {
       g.beginPath(); g.roundRect(sx(B.x + pad), sz(z + B.slot - pad - h), (B.w - pad * 2) * u, h * u, 0.14 * u); g.fill(); g.globalAlpha = 1;
     }
     if (fill === 1) label('token', B.x + B.w / 2, z + B.slot / 2, 0.4, C.ink);
+    else if (fill > 0) label('refilling', B.x + B.w / 2, z + B.slot / 2, 0.34, C.dim, 500);
   }
-  g.strokeStyle = C.text; g.lineWidth = 0.1 * u; g.lineJoin = 'round'; g.beginPath();
+  g.strokeStyle = fx.flash > 0.05 ? C.warn : C.text; g.lineWidth = 0.1 * u; g.lineJoin = 'round'; g.beginPath();
   g.moveTo(sx(B.x), sz(B.top - 0.3)); g.lineTo(sx(B.x), sz(bottom)); g.lineTo(sx(B.x + B.w), sz(bottom)); g.lineTo(sx(B.x + B.w), sz(B.top - 0.3)); g.stroke();
   label(`holds ${capacity}, refills ${perSecond} per second`, W / 2, bottom + 0.8, 0.34, C.dim, 500);
 
@@ -129,7 +130,7 @@ function draw() {
   }
   label(`429 strikes ${state.strikes}/${maxStrikes}`, W / 2, bottom + 2.7, 0.32, state.strikes ? C.warn : C.dim, 500);
 
-  for (const p of fx.pops) { p.life -= 0.035; g.globalAlpha = Math.max(0, p.life); label(p.text, W / 2, 4.3 - (1 - p.life) * 0.7, 0.6, p.color, 800); }
+  for (const p of fx.pops) { p.life -= 0.035; g.globalAlpha = Math.max(0, p.life); label(p.text, W / 2, 4.3 - (1 - p.life) * 0.7, p.size ?? 0.6, p.color, 800); }
   fx.pops = fx.pops.filter(p => p.life > 0); g.globalAlpha = 1;
   if (fx.flash > 0.02) { g.fillStyle = `rgba(255,93,115,${fx.flash * 0.35})`; g.fillRect(0, 0, canvas.width, canvas.height); fx.flash *= 0.85; }
 
