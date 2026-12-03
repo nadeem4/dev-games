@@ -1,10 +1,10 @@
 import * as L from './logic.js';
 
-const T = { title: 'Deploy Day', goal: 'Catch 20 commits. Dodge the bugs. 3 hits and the deploy fails.', start: 'Tap to deploy', win: 'Shipped to prod', loss: 'Deploy failed', timeout: 'Deploy window closed', again: 'Redeploy', best: 'Best' };
+const T = { title: 'Deploy Day', goal: 'Ship 20 commits before the 75 second window closes.', how: ['Tap left or right of the rocket to change lane. Keys: arrows or A and D.', 'Catch the green commits.', 'Dodge the red bugs. 3 hits and the deploy fails.'], start: 'Tap to deploy', win: 'Shipped to prod', loss: 'Deploy failed', timeout: 'Deploy window closed', again: 'Redeploy', best: 'Best' };
 const C = { bg: '#0b1020', bg2: '#141c36', lane: '#232d52', rocket: '#f4f6fb', flame: '#ffb347', commit: '#3ddc84', bug: '#ff4d6d', text: '#f4f6fb', dim: '#8b95b8' };
 
 const canvas = document.getElementById('game'), g = canvas.getContext('2d');
-const ui = { card: document.getElementById('card'), title: document.getElementById('card-title'), sub: document.getElementById('card-sub'), btn: document.getElementById('start'), hud: document.getElementById('hud'), mute: document.getElementById('mute') };
+const ui = { card: document.getElementById('card'), title: document.getElementById('card-title'), sub: document.getElementById('card-sub'), how: document.getElementById('card-how'), btn: document.getElementById('start'), hud: document.getElementById('hud'), mute: document.getElementById('mute') };
 const STORE = 'deploy-day-best';
 const ctx = { tick: 0, now: 0 };
 let state = L.setup(ctx, ['player-1']), running = false, lastEvent = 0;
@@ -64,7 +64,7 @@ function onEvent(e) {
     if (e.kind === 'win') burst(e.x, e.z, C.commit, 60, 0.45);
     audio.blip(e.kind === 'win' ? 880 : 180, 0.5, 'triangle', 0.09, e.kind === 'win' ? 500 : -110);
     state.best = Math.max(state.best, state.commits); try { localStorage.setItem(STORE, state.best); } catch {}
-    ui.title.textContent = T[e.kind]; ui.sub.textContent = `${state.commits}/${L.config.targetCommits} commits · ${T.best} ${state.best}`; ui.btn.textContent = T.again; ui.card.hidden = false;
+    ui.title.textContent = T[e.kind]; ui.sub.textContent = `${state.commits}/${L.config.targetCommits} commits · ${T.best} ${state.best}`; ui.how.hidden = true; ui.btn.textContent = T.again; ui.card.hidden = false;
   }
 }
 
@@ -144,6 +144,7 @@ window.__omGame = {
     };
   },
 };
+ui.how.replaceChildren(...T.how.map(s => Object.assign(document.createElement('li'), { textContent: s })));
 ui.title.textContent = T.title; ui.sub.textContent = T.goal; ui.btn.textContent = T.start; document.title = T.title;
 document.documentElement.dataset.orientation = 'portrait';
 if (new URLSearchParams(location.search).has('autostart')) begin();

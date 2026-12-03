@@ -4,7 +4,8 @@ const { capacity, refillTicks, queueMax, goal, strikes: maxStrikes } = L.config;
 const perSecond = +(L.meta.tickRate / refillTicks).toFixed(2);
 const T = {
   title: 'Rate Limit',
-  goal: `Requests queue at the top. Tap to send one. Each send costs a token. No whole token: 429. Three 429s and you are banned. Serve all ${goal}.`,
+  goal: `Serve all ${goal} requests.`,
+  how: ['Requests queue at the top. Tap or press Space to send one.', 'Each send costs one token. The bucket refills slowly, so wait for a whole token.', 'Send with no token and you get a 429. Three 429s, or 11 requests waiting, ends the run.'],
   start: 'Tap to start', again: 'Play again', best: 'Best',
   win: 'All requests served', banned: '429 Too Many Requests', timeout: '504 Gateway Timeout',
   lesson: {
@@ -17,7 +18,7 @@ const T = {
 const C = { bg: '#0f1420', bg2: '#18213a', line: '#2a3656', text: '#f3f5fb', dim: '#9fabc6', ink: '#0f1420', token: '#ffb454', ok: '#3ddc84', warn: '#ff5d73' };
 
 const canvas = document.getElementById('game'), g = canvas.getContext('2d');
-const ui = { card: document.getElementById('card'), title: document.getElementById('card-title'), sub: document.getElementById('card-sub'), code: document.getElementById('card-code'), btn: document.getElementById('start'), hud: document.getElementById('hud'), mute: document.getElementById('mute') };
+const ui = { card: document.getElementById('card'), title: document.getElementById('card-title'), sub: document.getElementById('card-sub'), how: document.getElementById('card-how'), code: document.getElementById('card-code'), btn: document.getElementById('start'), hud: document.getElementById('hud'), mute: document.getElementById('mute') };
 const STORE = 'rate-limit-best';
 const ctx = { tick: 0, now: 0 };
 let state = L.setup(ctx, ['player-1']), running = false, lastEvent = 0;
@@ -70,7 +71,7 @@ function onEvent(e) {
   if (e.kind === 'win' || e.kind === 'banned' || e.kind === 'timeout') {
     state.best = Math.max(state.best, state.served); try { localStorage.setItem(STORE, state.best); } catch {}
     ui.title.textContent = T[e.kind]; ui.sub.textContent = `${T.lesson[e.kind]} ${state.served}/${goal} served. ${T.best} ${state.best}.`;
-    ui.code.textContent = T.code; ui.code.hidden = false; ui.btn.textContent = T.again; ui.card.hidden = false;
+    ui.code.textContent = T.code; ui.code.hidden = false; ui.how.hidden = true; ui.btn.textContent = T.again; ui.card.hidden = false;
   }
 }
 
@@ -144,6 +145,7 @@ window.__omGame = {
     queueWithinLimit: { pass: state.queue >= 0 && state.queue <= queueMax + 1, detail: `${state.served} served, ${state.queue} waiting` },
   }),
 };
+ui.how.replaceChildren(...T.how.map(s => Object.assign(document.createElement('li'), { textContent: s })));
 ui.title.textContent = T.title; ui.sub.textContent = T.goal; ui.btn.textContent = T.start; document.title = T.title;
 document.documentElement.dataset.orientation = 'portrait';
 if (new URLSearchParams(location.search).has('autostart')) tap();

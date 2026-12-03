@@ -1,12 +1,12 @@
 import * as L from './logic.js';
 
-const T = { title: 'Call Stack', goal: 'Tap to drop each frame on the stack. Only the overlap stays. Stack 12 to return clean.', start: 'Tap to run', win: 'Returned clean', crash: 'Stack crashed', timeout: 'Request timed out', again: 'Run again', best: 'Best' };
+const T = { title: 'Call Stack', goal: 'Stack 12 frames to return clean.', how: ['Each frame slides side to side. Tap or press Space to drop it.', 'Only the part that overlaps the frame below stays.', 'Miss the stack or wait too long and the run ends.'], start: 'Tap to run', win: 'Returned clean', crash: 'Stack crashed', timeout: 'Request timed out', again: 'Run again', best: 'Best' };
 const C = { bg: '#14101f', bg2: '#221a36', grid: '#2e2548', text: '#f6f2ff', ink: '#14101f', warn: '#ff5d73' };
 const NAMES = ['main()', 'init()', 'loadConfig()', 'connectDb()', 'route()', 'auth()', 'getUser()', 'query()', 'parse()', 'render()', 'respond()', 'log()', 'return'];
 const hue = level => `hsl(${(265 + level * 22) % 360} 85% 68%)`;
 
 const canvas = document.getElementById('game'), g = canvas.getContext('2d');
-const ui = { card: document.getElementById('card'), title: document.getElementById('card-title'), sub: document.getElementById('card-sub'), btn: document.getElementById('start'), hud: document.getElementById('hud'), mute: document.getElementById('mute') };
+const ui = { card: document.getElementById('card'), title: document.getElementById('card-title'), sub: document.getElementById('card-sub'), how: document.getElementById('card-how'), btn: document.getElementById('start'), hud: document.getElementById('hud'), mute: document.getElementById('mute') };
 const STORE = 'call-stack-best';
 const ctx = { tick: 0, now: 0 };
 let state = L.setup(ctx, ['player-1']), running = false, lastEvent = 0;
@@ -61,7 +61,7 @@ function onEvent(e) {
   if (e.kind === 'win') audio.blip(880, 0.5, 'triangle', 0.09, 500);
   if (e.kind === 'win' || e.kind === 'crash' || e.kind === 'timeout') {
     state.best = Math.max(state.best, state.frames); try { localStorage.setItem(STORE, state.best); } catch {}
-    ui.title.textContent = T[e.kind]; ui.sub.textContent = `${state.frames}/${L.config.targetFrames} frames · ${T.best} ${state.best}`; ui.btn.textContent = T.again; ui.card.hidden = false;
+    ui.title.textContent = T[e.kind]; ui.sub.textContent = `${state.frames}/${L.config.targetFrames} frames · ${T.best} ${state.best}`; ui.how.hidden = true; ui.btn.textContent = T.again; ui.card.hidden = false;
   }
 }
 
@@ -124,6 +124,7 @@ window.__omGame = {
     };
   },
 };
+ui.how.replaceChildren(...T.how.map(s => Object.assign(document.createElement('li'), { textContent: s })));
 ui.title.textContent = T.title; ui.sub.textContent = T.goal; ui.btn.textContent = T.start; document.title = T.title;
 document.documentElement.dataset.orientation = 'portrait';
 if (new URLSearchParams(location.search).has('autostart')) tap();
