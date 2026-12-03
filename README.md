@@ -31,8 +31,9 @@ Open the printed URL and pick a game from the menu.
 ## Add a game
 
 1. Put the game in `games/<name>/` with an `index.html` and a `cover.png` (720x1280).
-2. Add one `<li>` row for it in the `.games` list in the root `index.html`.
-3. Add one row to the Games table above.
+2. Give the game page a back link to the menu (`<a id="back" href="../../" target="_top">`, as in the other games).
+3. Add one `<li>` row for it in the `.games` list in the root `index.html`.
+4. Add one row to the Games table above.
 
 ## Test
 
