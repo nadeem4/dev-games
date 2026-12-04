@@ -1,16 +1,23 @@
-# Dev Games
+<h1 align="center">Dev Games</h1>
 
-Small one-thumb 9:16 browser games, built with [OpenGame](https://github.com/nexu-io/opengame). Plain code: no images to generate, no audio files, no API keys.
+<p align="center">
+Small one-thumb browser games for developers. Nothing to install.<br>
+<a href="https://games.codewithnk.com"><b>games.codewithnk.com</b></a>
+</p>
 
-## Games
+<p align="center">
+<a href="https://games.codewithnk.com/games/deploy-day/"><img src="assets/readme/deploy-day.png" alt="Play Deploy Day: catch 20 commits, dodge the bugs, ship to prod" width="264"></a>
+&nbsp;&nbsp;
+<a href="https://games.codewithnk.com/games/call-stack/"><img src="assets/readme/call-stack.png" alt="Play Call Stack: drop 12 stack frames, keep only the overlap" width="264"></a>
+&nbsp;&nbsp;
+<a href="https://games.codewithnk.com/games/rate-limit/"><img src="assets/readme/rate-limit.png" alt="Play Rate Limit: send 50 requests through a token bucket" width="264"></a>
+</p>
 
-Click a game to play it in the browser. All games: https://games.codewithnk.com
+<p align="center"><sub>Click a card to play it in the browser.</sub></p>
 
-| [<img src="games/deploy-day/cover.png" alt="Deploy Day: a rocket between lanes of green commits and red bugs" width="220">](https://games.codewithnk.com/games/deploy-day/) | [<img src="games/call-stack/cover.png" alt="Call Stack: coloured frames named after functions, stacked in a tower" width="220">](https://games.codewithnk.com/games/call-stack/) | [<img src="games/rate-limit/cover.png" alt="Rate Limit: a bucket of tokens under a queue of waiting requests" width="220">](https://games.codewithnk.com/games/rate-limit/) |
-|:---:|:---:|:---:|
-| **[Deploy Day](https://games.codewithnk.com/games/deploy-day/)** | **[Call Stack](https://games.codewithnk.com/games/call-stack/)** | **[Rate Limit](https://games.codewithnk.com/games/rate-limit/)** |
-| Catch 20 commits, dodge the bugs, ship to prod. | Drop 12 stack frames, keep only the overlap. | Send 50 requests through a token bucket without a `429`. Teaches the token bucket. |
-| [Rules and code](games/deploy-day/README.md) | [Rules and code](games/call-stack/README.md) | [Rules and code](games/rate-limit/README.md) |
+Built with [OpenGame](https://github.com/nexu-io/opengame). Each game is plain code in a 9:16 frame: no image files in the game, no audio files, no API keys.
+
+Rules and code: [Deploy Day](games/deploy-day/README.md) · [Call Stack](games/call-stack/README.md) · [Rate Limit](games/rate-limit/README.md)
 
 ## Run
 
@@ -28,6 +35,7 @@ Open the printed URL and pick a game from the menu.
 |---|---|
 | `index.html` | The menu: one row per game, and on wide screens a phone frame that plays the picked game |
 | `assets/fonts/` | The menu's heading font, self-hosted |
+| `assets/readme/` | The game cards this README shows, and `card.html`, the page they are screenshots of |
 | `games/<name>/` | One game: its page, rules, tests, cover and README |
 
 ## Add a game
@@ -35,7 +43,8 @@ Open the printed URL and pick a game from the menu.
 1. Put the game in `games/<name>/` with an `index.html` and a `cover.png` (720x1280), a screenshot of the game in play. The menu and the READMEs both show it.
 2. Give the game page a back link to the menu (`<a id="back" href="../../" target="_top">`, as in the other games).
 3. Add one `<li>` row for it in the `.games` list in the root `index.html`.
-4. Add one column for it to the Games table above: screenshot, name, one line, and README link.
+4. Add the game to the `games` object in `assets/readme/card.html`, open `assets/readme/card?game=<name>` on the local server, and save a 360x640 screenshot of the card as `assets/readme/<name>.png`.
+5. Add the card and the README link to the top of this file.
 
 ## Test
 
