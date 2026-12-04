@@ -28,10 +28,11 @@ Release targets:
 - `assets/learn.js`, `assets/learn.css`: the card overlay a game shows inside itself
 - `assets/fonts/`: self-hosted Bricolage Grotesque
 - `assets/readme/`: README card images
-- `site.test.mjs`: fails when a game is not linked from home or has cards but no concept page
+- `site.test.mjs`: fails when a game is not linked from home, has cards but no concept page, or its home row shows the wrong card count
 
 ## Conventions
 - Pages are plain HTML, CSS and ES modules. No build step, no npm packages, no network fonts.
 - Buttons have a 10px corner radius; filled ones carry `box-shadow: inset 0 -3px 0 #00000040`. No pills.
 - Each game has one tint, set as `--tint` on its rows and concept page.
 - Game pages and rules do not change for the site; a concept page imports the game's own `learn.js`.
+- Numbers shown on a page that copy data held elsewhere (card counts) are checked by a test.

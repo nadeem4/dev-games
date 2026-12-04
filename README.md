@@ -45,7 +45,7 @@ Open the printed URL. The home page has three shelves: Concepts, Arcade and Stor
 | `assets/icon.svg` | The browser tab icon every page uses |
 | `assets/readme/` | The game cards this README shows, and `card.html`, the page they are screenshots of |
 | `games/<name>/` | One game: its page, rules, tests, cover and README |
-| `site.test.mjs` | Checks that every game is linked from the home page and every game with cards has a concept page |
+| `site.test.mjs` | Checks that every game is linked from the home page, every game with cards has a concept page, and each home row shows the right card count |
 
 ## Add a game
 
