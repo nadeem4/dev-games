@@ -31,27 +31,30 @@ The site is static files, so it needs a local web server:
 npx serve .
 ```
 
-Open the printed URL and pick a game from the menu.
+Open the printed URL. The home page has three shelves: Concepts, Arcade and Stories.
 
 ## Layout
 
 | Path | Holds |
 |---|---|
-| `index.html` | The menu: one row per game, and on wide screens a phone frame that plays the picked game |
-| `assets/fonts/` | The menu's heading font, self-hosted |
+| `index.html` | The home page: Concepts, Arcade and Stories shelves, one hand-written row per game, and on wide screens a phone frame that plays the picked game |
+| `concepts/<game>/index.html` | One page per concept: its cards beside the game, plus a link to the next concept |
+| `assets/site.css`, `assets/concept.js` | Styles shared by the home and concept pages, and the script that runs a concept's cards |
+| `assets/fonts/` | The site's text font, self-hosted |
 | `assets/learn.js`, `assets/learn.css` | The Learn deck: animated concept cards a game shows before its start card |
 | `assets/icon.svg` | The browser tab icon every page uses |
 | `assets/readme/` | The game cards this README shows, and `card.html`, the page they are screenshots of |
 | `games/<name>/` | One game: its page, rules, tests, cover and README |
+| `site.test.mjs` | Checks that every game is linked from the home page and every game with cards has a concept page |
 
 ## Add a game
 
-1. Put the game in `games/<name>/` with an `index.html` and a `cover.png` (720x1280), a screenshot of the game in play. The menu and the READMEs both show it.
-2. Give the game page a back link to the menu (`<a id="back" href="../../" target="_top">`, as in the other games).
-3. Add one `<li>` row for it in the `.games` list in the root `index.html`.
+1. Put the game in `games/<name>/` with an `index.html` and a `cover.png` (720x1280), a screenshot of the game in play. The home page and the READMEs both show it.
+2. Give the game page a back link to the home page (`<a id="back" href="../../" target="_top">`, as in the other games).
+3. Add a row for it in the root `index.html`: under Arcade for a game with no lesson, under Concepts for one with cards.
 4. Add the game to the `games` object in `assets/readme/card.html`, open `assets/readme/card?game=<name>` on the local server, and save a 360x640 screenshot of the card as `assets/readme/<name>.png`.
 5. Add the card and the README link to the top of this file.
-6. To teach the concept before play, add `games/<name>/learn.js` exporting `cards` (each a `title`, a `text` and a `draw(g, t, w, h, c)` canvas animation) and load it at the end of `client.js`, as Rate Limit and Cache Hit do.
+6. To teach the concept before play, add `games/<name>/learn.js` exporting `cards` (each a `title`, a `text` and a `draw(g, t, w, h, c)` canvas animation) and load it at the end of `client.js`, as Rate Limit and Cache Hit do. Then copy `concepts/rate-limit/` to `concepts/<name>/` and change its text, tint and links, and add the next-concept link to the page before it. `node --test` fails until the home row and the concept page exist.
 
 ## Test
 
