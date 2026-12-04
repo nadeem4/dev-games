@@ -15,12 +15,12 @@ function stack(g, x, y, w, filled, c, bad = false) {
 function whyBalance(g, t, w, h, c) {
   const k = Math.floor((t % 6) * 2), one = Math.min(CAP, k), rejected = Math.max(0, k - CAP);
   const shared = [0, 1, 2].map(j => Math.floor((k + 2 - j) / 3)), lost = Math.max(0, k - 3 * CAP);
-  txt(g, 'one server', 50, 18, c.dim, 12); txt(g, 'three servers', 216, 18, c.dim, 12);
+  txt(g, 'one server', 50, 18, c.dim, 12); txt(g, 'three servers', 224, 18, c.dim, 12);
   stack(g, 24, 34, 52, one, c, rejected > 0);
   txt(g, `${rejected} rejected`, 50, 152, rejected ? c.warn : c.ok, 12);
-  shared.forEach((n, j) => stack(g, 128 + j * 62, 34, 52, n, c));
-  txt(g, `${lost} rejected`, 216, 152, lost ? c.warn : c.ok, 12);
-  txt(g, `${k} requests so far`, w / 2, h - 14, c.dim, 11);
+  shared.forEach((n, j) => stack(g, 128 + j * 70, 34, 52, n, c));
+  txt(g, `${lost} rejected`, 224, 152, lost ? c.warn : c.ok, 12);
+  txt(g, `${k} ${k === 1 ? 'request' : 'requests'} so far`, w / 2, h - 14, c.dim, 11);
 }
 
 const STEP = 0.8, LAST = 12;
@@ -36,20 +36,20 @@ function run(pick, n) {
 }
 function servers(g, t, w, h, c, pick, caption) {
   const n = Math.min(LAST, Math.floor(t / STEP) % (LAST + 3)), k = ease((t % STEP) / 0.4);
-  const { conns, j, dropped } = run(pick, n), size = life(n) > 2 ? 'large' : 'small';
+  const { conns, j, dropped } = run(pick, n), busiest = list => Math.max(...list.map(l => l.length)), size = life(n) > 2 ? 'large' : 'small';
   const xs = [0, 1, 2].map(i => 40 + i * 100);
   txt(g, `request ${n + 1}: ${size}`, w / 2, 16, c.text, 12);
   conns.forEach((list, i) => { stack(g, xs[i], 40, 56, list.length, c, i === j && dropped); txt(g, `${list.length}/${CAP}`, xs[i] + 28, 156, list.length === CAP ? c.warn : c.text, 12); });
   const cx = w / 2 + (xs[j] + 28 - w / 2) * k, cy = 28 + 8 * k;
   dot(g, cx, cy, dropped ? c.warn : c.ok, 6);
   txt(g, dropped ? `503: server ${j + 1} is full` : `goes to server ${j + 1}`, w / 2, 176, dropped ? c.warn : c.ok, 12);
-  txt(g, caption(conns), w / 2, h - 10, c.dim, 11);
+  txt(g, caption(busiest(conns), busiest(run(turn, n).conns)), w / 2, h - 10, c.dim, 11);
 }
 
 const turn = m => m % 3;
 const fewest = (m, conns) => conns.reduce((best, list, i) => (list.length < conns[best].length ? i : best), 0);
 const roundRobin = (g, t, w, h, c) => servers(g, t, w, h, c, turn, () => 'turns: 1, 2, 3, 1, 2, 3');
-const leastConnections = (g, t, w, h, c) => servers(g, t, w, h, c, fewest, conns => `busiest server: ${Math.max(...conns.map(l => l.length))} of ${CAP}`);
+const leastConnections = (g, t, w, h, c) => servers(g, t, w, h, c, fewest, (here, rr) => `busiest server: ${here} of ${CAP}. round robin: ${rr} of ${CAP}`);
 
 const USERS = ['ann', 'bob', 'sam', 'dee'];
 const hash = name => [...name].reduce((a, ch) => a + ch.charCodeAt(0), 0);

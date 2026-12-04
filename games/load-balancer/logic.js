@@ -11,7 +11,7 @@ export const config = {
   strikes: 3,
   firstRequest: 30,
   gap: [22, 14],
-  patience: [90, 60],
+  patience: [120, 60],
   seed: 3,
 };
 

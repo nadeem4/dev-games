@@ -113,7 +113,7 @@ function draw() {
   g.fillStyle = grad; g.fillRect(ox, oy, W * u, H * u);
 
   const p = state.pending;
-  label('request', W / 2, 1.9, 0.34, C.dim, 500);
+  label(p ? `route within ${Math.ceil((p.patience - (state.tick - p.born)) / L.meta.tickRate)} s` : 'request', W / 2, 1.9, 0.34, p ? C.warn : C.dim, 500);
   box(1, 2.3, 7, 1.9); g.fillStyle = C.bg; g.fill(); g.strokeStyle = p ? C.warn : C.line; g.lineWidth = Math.max(1, 0.06 * u); g.stroke();
   if (p) {
     label(`${NAMES[p.size].toUpperCase()} request`, W / 2, 2.95, 0.58, C.text, 800);
