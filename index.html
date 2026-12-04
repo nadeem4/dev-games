@@ -5,89 +5,90 @@
 <meta name="description" content="Small one-thumb browser games for developers. Plain code, nothing to install.">
 <meta name="theme-color" content="#0e0d12">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<style>
-@font-face{font-family:"Bricolage Grotesque";font-weight:200 800;font-display:swap;src:url("assets/fonts/bricolage-grotesque-latin.woff2") format("woff2")}
-:root{--bg:#0e0d12;--panel:#17151d;--line:#2b2835;--text:#f3f0ea;--dim:#aba6b8;--deploy:#3ddc84;--stack:#b9a4ff;--rate:#ffb454;--cache:#5ee6d0;--balance:#6cb6ff;--ease:cubic-bezier(.16,1,.3,1);color-scheme:dark}
-*{box-sizing:border-box}
-::selection{background:var(--text);color:var(--bg)}
-html{scrollbar-color:var(--line) var(--bg)}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:400 17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-.page{max-width:1120px;margin:0 auto;padding:clamp(20px,4vw,48px);display:grid;gap:clamp(32px,6vw,72px);grid-template-columns:minmax(0,1fr);align-items:start}
-h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;text-wrap:balance}
-.mark{font:700 18px/1 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 clamp(40px,9vw,96px)}
-h1{font-size:clamp(44px,8.4vw,92px);font-weight:800;line-height:.94;letter-spacing:-.035em}
-.lede{margin:20px 0 0;color:var(--dim);max-width:44ch;font-size:clamp(17px,1.6vw,19px)}
-.games{list-style:none;margin:clamp(36px,6vw,64px) 0 0;padding:0;border-top:1px solid var(--line)}
-.games a{--tint:var(--text);display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:20px;align-items:center;padding:18px 12px 18px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;transition:padding-left .4s var(--ease),background-color .4s var(--ease)}
-.games img{display:block;width:72px;height:128px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
-.games h2{font-size:clamp(24px,3vw,32px);font-weight:700;letter-spacing:-.02em;line-height:1.1}
-.games p{margin:6px 0 0;color:var(--dim);font-size:16px}
-.games small{display:block;margin-top:10px;color:var(--tint);font:500 13px/1.3 ui-monospace,Consolas,monospace}
-.play{font:700 15px/1 "Bricolage Grotesque",system-ui,sans-serif;padding:12px 18px;border-radius:999px;border:1px solid var(--line);transition:background-color .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease)}
-@media (hover:hover){.games a:hover{padding-left:12px;background:var(--panel)}.games a:hover .play{background:var(--tint);border-color:var(--tint);color:var(--bg)}}
-a:focus-visible{outline:2px solid var(--text);outline-offset:3px;border-radius:6px}
-.note{margin:28px 0 0;color:var(--dim);font-size:15px;max-width:52ch}
-.stage{display:none}
-@media (min-width:900px){
-  .page{grid-template-columns:minmax(0,1fr) auto}
-  .stage{display:block;position:sticky;top:clamp(20px,4vw,48px)}
-  .phone{height:min(calc(100vh - 150px),720px);aspect-ratio:9/16;padding:10px;border-radius:38px;background:#050507;border:1px solid var(--line);box-shadow:0 30px 60px -20px #000,0 2px 0 #3a3644 inset}
-  .phone iframe{display:block;width:100%;height:100%;border:0;border-radius:28px;background:var(--bg)}
-  .stage p{margin:14px 0 0;text-align:center;color:var(--dim);font-size:14px}
-  .stage a{color:var(--text);text-underline-offset:3px}
-  .games a[aria-current]{padding-left:12px;background:var(--panel)}
-  .games a[aria-current] .play{background:var(--tint);border-color:var(--tint);color:var(--bg)}
-}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head>
+<link rel="stylesheet" href="assets/site.css">
+</head>
 <body>
-<div class="page">
-<main>
-<p class="mark">Dev Games</p>
-<h1>Play while it builds.</h1>
-<p class="lede">Small one-thumb browser games. Each one is plain code: no images, no audio files, nothing to install.</p>
-<ul class="games">
-<li><a href="./games/deploy-day/" style="--tint:var(--deploy)" aria-current="true">
-<img src="./games/deploy-day/cover.png" alt="Deploy Day: a rocket between lanes of green commits and red bugs" width="720" height="1280">
-<div><h2>Deploy Day</h2><p>Catch 20 commits. Dodge the bugs. Ship to prod.</p><small>lane dodger / 75 seconds</small></div>
-<span class="play">Play</span>
-</a></li>
-<li><a href="./games/call-stack/" style="--tint:var(--stack)">
-<img src="./games/call-stack/cover.png" alt="Call Stack: coloured frames named after functions, stacked in a tower" width="720" height="1280" loading="lazy">
-<div><h2>Call Stack</h2><p>Drop each frame on the stack. Only the overlap stays.</p><small>one-tap stacker / 12 frames</small></div>
-<span class="play">Play</span>
-</a></li>
-<li><a href="./games/rate-limit/" style="--tint:var(--rate)">
+<div class="wrap">
+
+<header>
+<a class="brand" href="./">Dev Games</a>
+<nav aria-label="Shelves"><a href="#concepts">Concepts</a><a href="#arcade">Arcade</a><a class="held" href="#stories">Stories</a></nav>
+</header>
+
+<section class="hero">
+<div>
+<h1>Learn software engineering by playing it.</h1>
+<p class="lede">Each concept is a short deck of cards, then a one-thumb game that makes you do the thing yourself. Plain code, nothing to install.</p>
+<div class="actions">
+<a class="btn fill big" href="./concepts/rate-limit/" style="--tint:var(--rate)">Start with rate limiting</a>
+<a class="btn big" href="#arcade">Just play</a>
+</div>
+</div>
+<div class="stage">
+<div class="phone">
+<img id="shot" src="./games/rate-limit/cover.png" alt="Rate Limit in play: a bucket of tokens under a queue of waiting requests" width="720" height="1280">
+<iframe id="screen" title="Game preview" allow="autoplay" hidden></iframe>
+</div>
+<p class="wide-only">On a wide screen the picked game plays here. <a id="full" href="./games/rate-limit/" hidden>Open full screen</a></p>
+</div>
+</section>
+
+<section id="concepts" class="shelf">
+<div class="shelf-head"><h2 class="shelf-title">Concepts</h2><p class="dim">Read the cards, then play the idea.</p></div>
+<ul class="rows">
+<li class="row" style="--tint:var(--rate)">
 <img src="./games/rate-limit/cover.png" alt="Rate Limit: a bucket of tokens under a queue of waiting requests" width="720" height="1280" loading="lazy">
-<div><h2>Rate Limit</h2><p>Send each request only when a token is ready.</p><small>teaches the token bucket / 50 requests</small></div>
-<span class="play">Play</span>
-</a></li>
-<li><a href="./games/cache-hit/" style="--tint:var(--cache)">
+<div class="body"><h3>Rate limiting</h3><p>Let requests in only as fast as tokens refill.</p><small class="mono">5 cards / Rate Limit / 50 requests</small></div>
+<div class="btns"><a class="btn fill" href="./concepts/rate-limit/">Learn</a><a class="btn" href="./games/rate-limit/" data-play="Rate Limit">Play</a></div>
+</li>
+<li class="row" style="--tint:var(--cache)">
 <img src="./games/cache-hit/cover.png" alt="Cache Hit: a waiting request above four cache slots, the least recently used one darkest" width="720" height="1280" loading="lazy">
-<div><h2>Cache Hit</h2><p>On a miss, evict the key used longest ago.</p><small>teaches the LRU cache / 40 requests</small></div>
-<span class="play">Play</span>
-</a></li>
-<li><a href="./games/load-balancer/" style="--tint:var(--balance)">
+<div class="body"><h3>LRU cache</h3><p>On a miss, evict the key used longest ago.</p><small class="mono">3 cards / Cache Hit / 40 requests</small></div>
+<div class="btns"><a class="btn fill" href="./concepts/cache-hit/">Learn</a><a class="btn" href="./games/cache-hit/" data-play="Cache Hit">Play</a></div>
+</li>
+<li class="row" style="--tint:var(--balance)">
 <img src="./games/load-balancer/cover.png" alt="Load Balancer: a waiting request above three servers with different numbers of open connections" width="720" height="1280" loading="lazy">
-<div><h2>Load Balancer</h2><p>Send each request to the server with the fewest connections.</p><small>teaches least connections / 40 requests</small></div>
-<span class="play">Play</span>
-</a></li>
+<div class="body"><h3>Load balancing</h3><p>Send each request to the server with the fewest connections.</p><small class="mono">4 cards / Load Balancer / 40 requests</small></div>
+<div class="btns"><a class="btn fill" href="./concepts/load-balancer/">Learn</a><a class="btn" href="./games/load-balancer/" data-play="Load Balancer">Play</a></div>
+</li>
 </ul>
-<p class="note">Keys: arrows or A and D to move, Space to drop or send, 1 to 4 to evict, 1 to 3 to route. On a phone, tap.</p>
-</main>
-<aside class="stage" aria-label="Game preview">
-<div class="phone"><iframe id="screen" title="Deploy Day" src="./games/deploy-day/" allow="autoplay"></iframe></div>
-<p><a id="full" href="./games/deploy-day/">Open full screen</a></p>
-</aside>
+</section>
+
+<section id="arcade" class="shelf">
+<div class="shelf-head"><h2 class="shelf-title">Arcade</h2><p class="dim">No lesson. A minute while it builds.</p></div>
+<div class="arcade">
+<a class="row" href="./games/deploy-day/" data-play="Deploy Day" style="--tint:var(--deploy)">
+<img src="./games/deploy-day/cover.png" alt="Deploy Day: a rocket between lanes of green commits and red bugs" width="720" height="1280" loading="lazy">
+<div class="body"><h3>Deploy Day</h3><p>Catch 20 commits. Dodge the bugs. Ship to prod.</p><small class="mono">lane dodger / 75 seconds</small></div>
+<span class="btn">Play</span>
+</a>
+<a class="row" href="./games/call-stack/" data-play="Call Stack" style="--tint:var(--stack)">
+<img src="./games/call-stack/cover.png" alt="Call Stack: coloured frames named after functions, stacked in a tower" width="720" height="1280" loading="lazy">
+<div class="body"><h3>Call Stack</h3><p>Drop each frame on the stack. Only the overlap stays.</p><small class="mono">one-tap stacker / 12 frames</small></div>
+<span class="btn">Play</span>
+</a>
+</div>
+</section>
+
+<section id="stories" class="held-shelf">
+<h2 class="shelf-title">Stories</h2>
+<p>Longer games with a plot, set inside real engineering work. None yet. This shelf is held for them.</p>
+</section>
+
+<footer>
+<p>Keys: arrows or A and D to move, Space to drop or send, 1 to 4 to evict, 1 to 3 to route. On a phone, tap.</p>
+<a href="https://github.com/nadeem4/dev-games">Source on GitHub</a>
+</footer>
+
 </div>
 <script>
-const screen = document.getElementById('screen'), full = document.getElementById('full'), links = document.querySelectorAll('.games a');
-for (const link of links) link.addEventListener('click', e => {
-  if (!screen.offsetParent) return;
+const wide = matchMedia('(min-width:900px)'), shot = document.getElementById('shot'), screen = document.getElementById('screen'), full = document.getElementById('full');
+for (const link of document.querySelectorAll('[data-play]')) link.addEventListener('click', e => {
+  if (!wide.matches) return;
   e.preventDefault();
-  screen.src = full.href = link.href; screen.title = link.querySelector('h2').textContent;
-  for (const l of links) l.toggleAttribute('aria-current', l === link);
-  screen.focus();
+  screen.src = full.href = link.href; screen.title = link.dataset.play;
+  screen.hidden = full.hidden = false; shot.hidden = true;
+  screen.scrollIntoView({ block: 'center' }); screen.focus();
 });
 </script>
 </body></html>
