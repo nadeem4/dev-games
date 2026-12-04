@@ -24,6 +24,7 @@ const games = {
   'deploy-day': ['Deploy Day', 'Catch 20 commits. Dodge the bugs. Ship to prod.', 'lane dodger / 75 seconds', '#3ddc84'],
   'call-stack': ['Call Stack', 'Drop each frame on the stack. Only the overlap stays.', 'one-tap stacker / 12 frames', '#b9a4ff'],
   'rate-limit': ['Rate Limit', 'Send each request only when a token is ready.', 'teaches the token bucket', '#ffb454'],
+  'cache-hit': ['Cache Hit', 'On a miss, evict the key used longest ago.', 'teaches the LRU cache', '#5ee6d0'],
 };
 const id = new URLSearchParams(location.search).get('game'), [title, line, meta, tint] = games[id];
 document.getElementById("phone").append(Object.assign(new Image(), { src: `../../games/${id}/cover.png`, alt: "" }));
