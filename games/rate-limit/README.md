@@ -51,6 +51,7 @@ The start card lists how to play.
 |---|---|
 | `logic.js` | The rules. Deterministic: no `Math.random`, no clock. Runs in the browser and in OpenGame's simulator. |
 | `client.js` | Canvas drawing, input, Web Audio sound, and the `window.__omGame` hook OpenGame's playtest reads. |
+| `learn.js` | The Learn deck: five animated concept cards (why limit, token bucket, fixed window, sliding window, leaky bucket) shown before the first play, and again from "Learn the concept" on the title card. |
 | `index.html`, `style.css` | The page, HUD and title card. |
 | `logic.test.mjs` | Rule tests. |
 

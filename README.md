@@ -37,6 +37,7 @@ Open the printed URL and pick a game from the menu.
 |---|---|
 | `index.html` | The menu: one row per game, and on wide screens a phone frame that plays the picked game |
 | `assets/fonts/` | The menu's heading font, self-hosted |
+| `assets/learn.js`, `assets/learn.css` | The Learn deck: animated concept cards a game shows before its start card |
 | `assets/icon.svg` | The browser tab icon every page uses |
 | `assets/readme/` | The game cards this README shows, and `card.html`, the page they are screenshots of |
 | `games/<name>/` | One game: its page, rules, tests, cover and README |
@@ -48,6 +49,7 @@ Open the printed URL and pick a game from the menu.
 3. Add one `<li>` row for it in the `.games` list in the root `index.html`.
 4. Add the game to the `games` object in `assets/readme/card.html`, open `assets/readme/card?game=<name>` on the local server, and save a 360x640 screenshot of the card as `assets/readme/<name>.png`.
 5. Add the card and the README link to the top of this file.
+6. To teach the concept before play, add `games/<name>/learn.js` exporting `cards` (each a `title`, a `text` and a `draw(g, t, w, h, c)` canvas animation) and load it at the end of `client.js`, as Rate Limit and Cache Hit do.
 
 ## Test
 

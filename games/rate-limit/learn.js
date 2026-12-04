@@ -54,10 +54,10 @@ function fixedWindow(g, t, w, h, c) {
   txt(g, `window ${start / WINDOW + 1}: ${count} of ${LIMIT} used`, w / 2, 22, c.text, 13);
   for (let i = 0; i < LIMIT; i++) rect(g, x0 + i * (bw / LIMIT) + 4, 42, bw / LIMIT - 8, 46, i < count ? c.tint : c.line, 8, i >= count);
   rect(g, x0, 102, bw, 6, c.line, 3); rect(g, x0, 102, bw * (now - start) / WINDOW, 6, c.tint, 3);
-  txt(g, 'time left in this window', w / 2, 122, c.dim, 11);
+  txt(g, 'time used in this 2 s window', w / 2, 122, c.dim, 11);
   if (results.length) { const [a, ok] = results.at(-1); popup(g, ok ? '200 OK' : '429', w / 2, 160, now - a, ok ? c.ok : c.warn); }
   if (now - start < 0.5 && start > 0) txt(g, 'count reset to 0', w / 2, h - 14, c.tint, 12);
-  else if (now > 1.5 && now < 3.2) txt(g, '8 got in within 1 second', w / 2, h - 14, c.warn, 12);
+  else if (now > 1.5 && now < 3.2) txt(g, '6 got in within 1 second, limit is 4', w / 2, h - 14, c.warn, 12);
 }
 
 function slidingWindow(g, t, w, h, c) {
