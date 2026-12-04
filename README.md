@@ -2,6 +2,14 @@
 
 Small one-thumb 9:16 browser games, built with [OpenGame](https://github.com/nexu-io/opengame). Plain code: no images to generate, no audio files, no API keys.
 
+Play them: https://games.codewithnk.com
+
+<p>
+<img src="games/deploy-day/cover.png" alt="Deploy Day: a rocket between lanes of green commits and red bugs" width="230">
+<img src="games/call-stack/cover.png" alt="Call Stack: coloured frames named after functions, stacked in a tower" width="230">
+<img src="games/rate-limit/cover.png" alt="Rate Limit: a bucket of tokens under a queue of waiting requests" width="230">
+</p>
+
 ## Games
 
 | Game | What you do |
@@ -30,7 +38,7 @@ Open the printed URL and pick a game from the menu.
 
 ## Add a game
 
-1. Put the game in `games/<name>/` with an `index.html` and a `cover.png` (720x1280).
+1. Put the game in `games/<name>/` with an `index.html` and a `cover.png` (720x1280), a screenshot of the game in play. The menu and the READMEs both show it.
 2. Give the game page a back link to the menu (`<a id="back" href="../../" target="_top">`, as in the other games).
 3. Add one `<li>` row for it in the `.games` list in the root `index.html`.
 4. Add one row to the Games table above.

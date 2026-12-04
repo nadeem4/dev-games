@@ -4,9 +4,13 @@ A one-tap 9:16 browser game built with [OpenGame](https://github.com/nexu-io/ope
 
 A stack frame slides from side to side. Drop it on the stack. Only the part that overlaps stays, so each miss makes the next frame narrower. Stack 12 frames to return clean. Miss the stack and it crashes. Wait 5 seconds on one frame and the request times out.
 
+<img src="cover.png" alt="Call Stack: coloured frames named after functions, stacked in a tower" width="270">
+
 ## Play
 
-The game is static files with ES modules, so it needs a local web server:
+Play it in the browser: https://games.codewithnk.com/games/call-stack/
+
+To run it locally: the game is static files with ES modules, so it needs a local web server:
 
 ```
 npx serve ../..
@@ -17,6 +21,10 @@ Open the printed URL and pick Call Stack, or serve this folder alone with `npx s
 | Input | Action |
 |---|---|
 | Tap, click, Space or Enter | Start, drop the frame, restart |
+| Arrow button, top left | Back to the menu |
+| Speaker button, top right | Sound on or off |
+
+The start card lists how to play.
 
 ## Files
 
