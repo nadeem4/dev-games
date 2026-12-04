@@ -4,9 +4,13 @@ A one-thumb 9:16 browser game built with [OpenGame](https://github.com/nexu-io/o
 
 Steer the deploy rocket across three lanes. Catch 20 commits to ship to production. Three bug hits and the deploy fails. You have 75 seconds.
 
+<img src="cover.png" alt="Deploy Day: a rocket between lanes of green commits and red bugs" width="270">
+
 ## Play
 
-The game is static files with ES modules, so it needs a local web server:
+Play it in the browser: https://games.codewithnk.com/games/deploy-day/
+
+To run it locally: the game is static files with ES modules, so it needs a local web server:
 
 ```
 npx serve ../..
@@ -19,6 +23,10 @@ Open the printed URL and pick Deploy Day, or serve this folder alone with `npx s
 | Left / Right arrow, or A / D | Change lane |
 | Tap or click left or right of the rocket | Change lane |
 | Enter or Space | Start, restart |
+| Arrow button, top left | Back to the menu |
+| Speaker button, top right | Sound on or off |
+
+The start card lists how to play.
 
 ## Files
 

@@ -23,9 +23,13 @@ else:
 
 The end card shows this code and one sentence about why the run ended.
 
+<img src="cover.png" alt="Rate Limit: a bucket of tokens under a queue of waiting requests" width="270">
+
 ## Play
 
-The game is static files with ES modules, so it needs a local web server:
+Play it in the browser: https://games.codewithnk.com/games/rate-limit/
+
+To run it locally: the game is static files with ES modules, so it needs a local web server:
 
 ```
 npx serve ../..
@@ -36,6 +40,10 @@ Open the printed URL and pick Rate Limit, or serve this folder alone with `npx s
 | Input | Action |
 |---|---|
 | Tap, click, Space or Enter | Start, send one request, restart |
+| Arrow button, top left | Back to the menu |
+| Speaker button, top right | Sound on or off |
+
+The start card lists how to play.
 
 ## Files
 
