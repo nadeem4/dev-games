@@ -35,4 +35,3 @@ Release targets:
 - Buttons have a 10px corner radius; filled ones carry `box-shadow: inset 0 -3px 0 #00000040`. No pills.
 - Each game has one tint, set as `--tint` on its rows and concept page.
 - Game pages and rules do not change for the site; a concept page imports the game's own `learn.js`.
-- Numbers shown on a page that copy data held elsewhere (card counts) are checked by a test.
