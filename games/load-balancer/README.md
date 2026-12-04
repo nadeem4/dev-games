@@ -67,4 +67,4 @@ node --test logic.test.mjs
 | Skilled (`pilot` in `logic.js`) | Wins at tick 1019, about 34 seconds, with no strike |
 | Round robin (servers 1, 2, 3 in turn, routed the moment each request arrives) | 503 at tick 732 with 28 of 40 served |
 | Always server 1 | 503 at tick 239 with 4 of 40 served |
-| Idle (no input) | Times out at tick 120 |
+| Idle (no input) | Times out at tick 150 |
