@@ -36,7 +36,7 @@ h1{font-weight:800;font-size:clamp(44px,7.2vw,92px);line-height:.95;letter-spaci
 .hero>div:first-child{flex:999 1 520px;min-width:0}
 .stage{flex:0 1 300px;display:flex;flex-direction:column;gap:14px;align-items:center}
 .phone{width:100%;padding:10px;border-radius:38px;background:#050507;border:1px solid var(--line);box-shadow:0 30px 60px -20px #000}
-.phone img,.phone iframe{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:28px;border:0;background:var(--bg)}
+.phone img,.phone iframe{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:28px;border:0;background:var(--bg)}
 .stage p{color:var(--dim);font-size:14px;text-align:center}
 .stage a{text-underline-offset:3px}
 .wide-only{display:none}
@@ -48,7 +48,7 @@ h2.shelf-title{font-weight:800;font-size:clamp(32px,4vw,48px);letter-spacing:-.0
 .rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .row{--tint:var(--text);display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px;padding:22px 12px;border-bottom:1px solid var(--line);transition:background-color .4s var(--ease)}
 .row:hover{background:var(--panel)}
-.row img{width:88px;aspect-ratio:9/16;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.row img{width:88px;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
 .row .body{flex:999 1 200px;min-width:0}
 .row h3{font-weight:700;font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;line-height:1.1}
 .row .body p{margin-top:8px;color:var(--dim);max-width:52ch}

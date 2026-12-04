@@ -25,7 +25,7 @@ function show(n) {
 const go = n => { if (n >= 0 && n < cards.length) show(n); };
 
 function start() {
-  if (!wide.matches) { location.href = play.href; return; }
+  if (!wide.matches) { location.href = `${play.href}?autostart`; return; }
   const screen = $('#screen');
   screen.src = `${play.href}?autostart`; screen.hidden = false; $('#shot').hidden = true; playing = true;
   screen.scrollIntoView({ block: 'center' }); screen.focus();
