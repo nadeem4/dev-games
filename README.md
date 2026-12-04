@@ -13,13 +13,15 @@ Small one-thumb browser games for developers. Nothing to install.<br>
 <a href="https://games.codewithnk.com/games/rate-limit/"><img src="assets/readme/rate-limit.png" alt="Play Rate Limit: send 50 requests through a token bucket" width="196"></a>
 &nbsp;
 <a href="https://games.codewithnk.com/games/cache-hit/"><img src="assets/readme/cache-hit.png" alt="Play Cache Hit: evict the least recently used key on a miss" width="196"></a>
+&nbsp;
+<a href="https://games.codewithnk.com/games/load-balancer/"><img src="assets/readme/load-balancer.png" alt="Play Load Balancer: route each request to the server with the fewest connections" width="196"></a>
 </p>
 
 <p align="center"><sub>Click a card to play it in the browser.</sub></p>
 
 Built with [OpenGame](https://github.com/nexu-io/opengame). Each game is plain code in a 9:16 frame: no image files in the game, no audio files, no API keys.
 
-Rules and code: [Deploy Day](games/deploy-day/README.md) · [Call Stack](games/call-stack/README.md) · [Rate Limit](games/rate-limit/README.md) · [Cache Hit](games/cache-hit/README.md)
+Rules and code: [Deploy Day](games/deploy-day/README.md) · [Call Stack](games/call-stack/README.md) · [Rate Limit](games/rate-limit/README.md) · [Cache Hit](games/cache-hit/README.md) · [Load Balancer](games/load-balancer/README.md)
 
 ## Run
 

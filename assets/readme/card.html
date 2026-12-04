@@ -25,6 +25,7 @@ const games = {
   'call-stack': ['Call Stack', 'Drop each frame on the stack. Only the overlap stays.', 'one-tap stacker / 12 frames', '#b9a4ff'],
   'rate-limit': ['Rate Limit', 'Send each request only when a token is ready.', 'teaches the token bucket', '#ffb454'],
   'cache-hit': ['Cache Hit', 'On a miss, evict the key used longest ago.', 'teaches the LRU cache', '#5ee6d0'],
+  'load-balancer': ['Load Balancer', 'Send each request to the server with the fewest connections.', 'teaches least connections', '#6cb6ff'],
 };
 const id = new URLSearchParams(location.search).get('game'), [title, line, meta, tint] = games[id];
 document.getElementById("phone").append(Object.assign(new Image(), { src: `../../games/${id}/cover.png`, alt: "" }));
