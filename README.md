@@ -37,6 +37,7 @@ Open the printed URL and pick a game from the menu.
 |---|---|
 | `index.html` | The menu: one row per game, and on wide screens a phone frame that plays the picked game |
 | `assets/fonts/` | The menu's heading font, self-hosted |
+| `assets/icon.svg` | The browser tab icon every page uses |
 | `assets/readme/` | The game cards this README shows, and `card.html`, the page they are screenshots of |
 | `games/<name>/` | One game: its page, rules, tests, cover and README |
 
