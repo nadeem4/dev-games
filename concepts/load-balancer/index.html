@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Load balancing | Dev Games</title>
+<meta name="description" content="Small one-thumb browser games for developers. Plain code, nothing to install.">
+<meta name="theme-color" content="#0e0d12">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body class="concept" data-game="load-balancer" data-tint="#6cb6ff" style="--tint:var(--balance)">
+<div class="wrap tight">
+
+<header>
+<a class="brand" href="../../">Dev Games</a>
+<nav aria-label="Shelves"><a href="../../#concepts" aria-current="page">Concepts</a><a href="../../#arcade">Arcade</a><a class="held" href="../../#stories">Stories</a></nav>
+</header>
+
+<div>
+<h1>Load balancing</h1>
+<p class="concept-lede">Four cards on sharing work between servers. Then you route 40 requests yourself.</p>
+</div>
+
+<div class="cols">
+<section class="deck" aria-label="Concept cards">
+<div class="card">
+<canvas role="img"></canvas>
+<div><h2></h2><p class="text"></p></div>
+<div class="nav">
+<button type="button" class="btn" id="back">Back</button>
+<button type="button" class="btn fill" id="next">Next</button>
+<span class="progress"></span>
+</div>
+</div>
+<ol class="chips"></ol>
+</section>
+
+<section class="play" aria-label="The game">
+<div class="phone">
+<img id="shot" src="../../games/load-balancer/cover.png" alt="Load Balancer in play: a waiting request above three servers with different numbers of open connections" width="720" height="1280">
+<iframe id="screen" title="Load Balancer" allow="autoplay" hidden></iframe>
+</div>
+<div><h2>Load Balancer</h2><p class="line">Send each request to the server with the fewest connections.</p><p class="mono">least connections / 40 requests / keys 1 to 3 or tap</p></div>
+<a class="btn fill big" id="play-link" href="../../games/load-balancer/">Play Load Balancer</a>
+</section>
+</div>
+
+<a class="next" href="../../"><span class="dim">That was the last concept</span><span class="name">Back to Dev Games</span></a>
+
+</div>
+<script type="module" src="../../assets/concept.js"></script>
+</body></html>
