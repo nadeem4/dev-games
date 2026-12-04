@@ -52,7 +52,7 @@ h2.shelf-title{font-weight:800;font-size:clamp(32px,4vw,48px);letter-spacing:-.0
 .row .body{flex:999 1 200px;min-width:0}
 .row h3{font-weight:700;font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;line-height:1.1}
 .row .body p{margin-top:8px;color:var(--dim);max-width:52ch}
-.row .body .mono{display:block;margin-top:12px;color:var(--tint)}
+.row .body .mono{display:block;margin-top:12px}
 .row .btns{display:flex;gap:10px}
 .arcade{display:flex;flex-wrap:wrap;gap:0 48px;border-top:1px solid var(--line)}
 .arcade .row{flex:1 1 380px;min-width:0;flex-wrap:nowrap;gap:20px;padding:20px 12px;text-decoration:none}
@@ -64,7 +64,7 @@ h2.shelf-title{font-weight:800;font-size:clamp(32px,4vw,48px);letter-spacing:-.0
 .row:hover .btn:not(.fill){border-color:var(--text)}
 
 .held-shelf{display:flex;flex-wrap:wrap;align-items:center;gap:16px 64px;padding-top:32px;border-top:1px solid var(--line)}
-.held-shelf h2{flex:0 1 auto;color:var(--dim)}
+.held-shelf h2{color:var(--dim)}
 .held-shelf p{flex:1 1 360px;max-width:56ch;color:var(--dim)}
 
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 48px;padding-top:28px;border-top:1px solid var(--line);color:var(--dim);font-size:15px}
