@@ -41,7 +41,7 @@ Open the printed URL and pick Cache Hit, or serve this folder alone with `npx se
 |---|---|
 | Tap or click a cache slot, or press 1 to 4 | Evict that key |
 | Tap, Space or Enter | Start, restart |
-| Arrow button, top left | Back to the menu |
+| Arrow button, top left | Back to the home page |
 | Speaker button, top right | Sound on or off |
 
 The start card lists how to play.

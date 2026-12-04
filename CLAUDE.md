@@ -21,7 +21,7 @@ Release targets:
 
 ## Layout
 - `index.html`: home page with the Concepts, Arcade and Stories shelves; rows are written by hand
-- `concepts/<game>/index.html`: one concept page per game that has `learn.js`; cards come from `assets/concept.js`
+- `concepts/<name>/index.html`: one concept page per game that has `learn.js`; cards come from `assets/concept.js`
 - `games/<name>/`: one game (page, rules, tests, cover, README); `learn.js` exports its concept `cards`
 - `assets/site.css`: shared styles for the home and concept pages
 - `assets/concept.js`: runs the cards of a concept page and plays the game in the phone frame

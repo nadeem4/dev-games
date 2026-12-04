@@ -23,7 +23,7 @@ Open the printed URL and pick Deploy Day, or serve this folder alone with `npx s
 | Left / Right arrow, or A / D | Change lane |
 | Tap or click left or right of the rocket | Change lane |
 | Enter or Space | Start, restart |
-| Arrow button, top left | Back to the menu |
+| Arrow button, top left | Back to the home page |
 | Speaker button, top right | Sound on or off |
 
 The start card lists how to play.
