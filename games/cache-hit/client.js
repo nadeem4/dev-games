@@ -168,3 +168,4 @@ ui.title.textContent = T.title; ui.sub.textContent = T.goal; ui.btn.textContent 
 document.documentElement.dataset.orientation = 'portrait';
 if (new URLSearchParams(location.search).has('autostart')) begin();
 requestAnimationFrame(frame);
+import('../../assets/learn.js').then(async m => m.learn({ key: 'cache-hit', tint: C.hot, cards: (await import('./learn.js')).cards })).catch(() => {});
