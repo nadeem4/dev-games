@@ -40,7 +40,7 @@ function send(action) {
 }
 function tap() {
   if (!running) { running = true; ui.card.hidden = true; audio.unlock(); }
-  else if (state.result) { if (performance.now() - endedAt < 1000) return; send({ type: 'restart' }); lastEvent = 0; ui.card.hidden = true; }
+  else if (state.result) { if (ui.card.hidden || performance.now() - endedAt < 1000) return; send({ type: 'restart' }); lastEvent = 0; ui.card.hidden = true; }
   else send({ type: 'send' });
 }
 addEventListener('keydown', e => {

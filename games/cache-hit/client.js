@@ -43,7 +43,7 @@ function send(action) {
 }
 function begin() {
   if (!running) { running = true; ui.card.hidden = true; audio.unlock(); }
-  else if (state.result && performance.now() - endedAt >= 1000) { send({ type: 'restart' }); lastEvent = 0; ui.card.hidden = true; }
+  else if (state.result && !ui.card.hidden && performance.now() - endedAt >= 1000) { send({ type: 'restart' }); lastEvent = 0; ui.card.hidden = true; }
 }
 addEventListener('keydown', e => {
   if (e.repeat) return;
@@ -62,7 +62,7 @@ canvas.addEventListener('pointerdown', e => {
 ui.card.addEventListener('click', begin);
 ui.mute.addEventListener('click', () => { audio.muted = !audio.muted; ui.mute.setAttribute('aria-pressed', audio.muted); });
 
-const fx = { shake: 0, flash: 0, glow: Array(capacity).fill(0), bad: Array(capacity).fill(0), last: null };
+const fx = { shake: 0, flash: 0, wrong: 0, glow: Array(capacity).fill(0), bad: Array(capacity).fill(0), last: null };
 const audio = { ctx: null, muted: false,
   unlock() { try { this.ctx ??= new (window.AudioContext || window.webkitAudioContext)(); this.ctx.resume(); } catch {} },
   blip(freq, dur = 0.08, type = 'square', gain = 0.06, slide = 0) {
@@ -78,7 +78,7 @@ function onEvent(e) {
   if (e.kind === 'fill') { fx.last = { text: `GET ${e.key}`, note: 'MISS: cached in a free slot', color: C.dim, life: 1 }; fx.glow[e.slot] = 1; audio.blip(330, 0.07, 'sine', 0.05); }
   if (e.kind === 'miss') audio.blip(240, 0.12, 'square', 0.05);
   if (e.kind === 'evict') { fx.last = { text: `GET ${e.key}`, note: 'evicted the coldest key', color: C.ok, life: 1 }; fx.glow[e.slot] = 1; audio.blip(520, 0.1, 'triangle', 0.09, 200); }
-  if (e.kind === 'wrong') { fx.bad[e.slot] = 1; fx.shake = 12; fx.flash = 1; audio.blip(150, 0.25, 'sawtooth', 0.09, -80); navigator.vibrate?.(60); }
+  if (e.kind === 'wrong') { fx.wrong = 1; fx.bad[e.slot] = 1; fx.shake = 12; fx.flash = 1; audio.blip(150, 0.25, 'sawtooth', 0.09, -80); navigator.vibrate?.(60); }
   if (e.kind === 'timeout') { fx.shake = 16; fx.flash = 1; audio.blip(120, 0.5, 'sawtooth', 0.09, -70); }
   if (e.kind === 'win') audio.blip(880, 0.5, 'triangle', 0.09, 500);
   if (e.kind === 'win' || e.kind === 'thrash' || e.kind === 'timeout') {
@@ -118,7 +118,7 @@ function draw() {
   box(1, 2.3, 7, 1.9); g.fillStyle = C.bg; g.fill(); g.strokeStyle = p ? C.warn : C.line; g.lineWidth = Math.max(1, 0.06 * u); g.stroke();
   if (p) {
     label(`GET ${p.key}`, W / 2, 2.95, 0.62, C.text, 800);
-    label('MISS: tap the coldest key', W / 2, 3.7, 0.34, C.warn);
+    label(fx.wrong > 0.05 ? 'wrong: that key was used more recently' : 'MISS: tap the coldest key', W / 2, 3.7, fx.wrong > 0.05 ? 0.3 : 0.34, C.warn); fx.wrong *= 0.985;
     const left = Math.max(0, 1 - (state.tick - p.born) / p.patience);
     box(1, 4.35, 7 * left, 0.16, 0.08); g.fillStyle = C.warn; g.fill();
   } else if (fx.last) {
