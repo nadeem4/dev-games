@@ -21,7 +21,7 @@ Open the printed URL and pick Call Stack, or serve this folder alone with `npx s
 | Input | Action |
 |---|---|
 | Tap, click, Space or Enter | Start, drop the frame, restart |
-| Arrow button, top left | Back to the menu |
+| Arrow button, top left | Back to the home page |
 | Speaker button, top right | Sound on or off |
 
 The start card lists how to play.

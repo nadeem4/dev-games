@@ -37,7 +37,7 @@ Open the printed URL and pick Load Balancer, or serve this folder alone with `np
 |---|---|
 | Tap or click a server, or press 1 to 3 | Route the waiting request to it |
 | Tap, Space or Enter | Start, restart |
-| Arrow button, top left | Back to the menu |
+| Arrow button, top left | Back to the home page |
 | Speaker button, top right | Sound on or off |
 
 The start card lists how to play.

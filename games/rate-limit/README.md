@@ -40,7 +40,7 @@ Open the printed URL and pick Rate Limit, or serve this folder alone with `npx s
 | Input | Action |
 |---|---|
 | Tap, click, Space or Enter | Start, send one request, restart |
-| Arrow button, top left | Back to the menu |
+| Arrow button, top left | Back to the home page |
 | Speaker button, top right | Sound on or off |
 
 The start card lists how to play.
